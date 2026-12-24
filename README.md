@@ -1,24 +1,43 @@
-# Intlayer showcase · Nuxt
+# Nuxt 4 + Intlayer template
 
-Every Intlayer feature in one Nuxt 4 page (one card per feature, 19 locales),
-with `nuxt-intlayer` and `vue-intlayer`.
+A Nuxt 4 app ready to translate: 19 languages, one URL per language, and a live demo of each Intlayer feature with its code next to it.
 
-- `app/pages/index.vue`: the page. `nuxt-intlayer` serves it at `/` (English)
-  and adds a `/:locale(fr|es|…)` route for the other locales.
-- `app/composables/useShowcaseHead.ts`: localized `<head>` with `useHead` and
-  `useSeoMeta` (canonical, hreflang, Open Graph).
-- `app/error.vue`: localized 404 and error page.
-- `server/routes/`: `sitemap.xml` and `robots.txt`.
-- `app/features/compat/`: the compat adapters card. `@intlayer/nuxtjs-i18n`
-  (listed in `modules`, it installs `nuxt-intlayer`) serves the @nuxtjs/i18n
-  API from `#i18n`; `@intlayer/vue-i18n` serves the vue-i18n one.
-  The build detects both adapters once installed.
-- `nuxt.config.ts`: the 19 locale pages, the sitemap and robots.txt are
-  pre-rendered at build time; set `NUXT_PUBLIC_SITE_URL` to the public origin.
+[Live demo](https://nuxt-4.intlayer.org) · [Setup guide](https://intlayer.org/doc/environment/nuxt-and-vue) · [Intlayer on GitHub](https://github.com/aymericzip/intlayer)
 
-```bash
-bun run dev       # http://localhost:3000
-bun run build     # intlayer build, then nuxt build
-bun run preview   # http://localhost:4202
-bun run start     # behind `intlayer live` on http://localhost:3001
+## Get started
+
+```sh
+git clone https://github.com/aymericzip/intlayer-nuxt-4-template.git my-app
+cd my-app
+npm install
+npm run dev
 ```
+
+Open <http://localhost:3000>.
+
+## Make it yours
+
+| To                       | Do this                                                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Change a text            | Edit [`app/components/showcase.content.ts`](./app/components/showcase.content.ts), or any other `*.content` file |
+| Add or remove a language | Edit `locales` in [`intlayer.config.ts`](./intlayer.config.ts)                                                   |
+| Translate missing texts  | `npx intlayer fill` ([AI provider setup](https://intlayer.org/doc/concept/cli/fill))                             |
+| Edit texts in the page   | `npm run start:editor`, then open <http://localhost:8000>                                                        |
+
+The database, live content and analytics demos need an access key from [Intlayer Studio](https://studio.intlayer.org), set in `INTLAYER_CLIENT_ID` and `INTLAYER_CLIENT_SECRET`.
+
+## Why Intlayer
+
+- Each component keeps its texts in a file beside it, and TypeScript flags a missing or misspelled key.
+- The build leaves out the texts your app never reads, so pages stay light.
+- Missing translations are filled by the AI provider you choose, with your own key.
+- Teammates can edit texts directly in the page with the free visual editor.
+
+[Read more about Intlayer](https://intlayer.org/doc/why)
+
+## Going further
+
+- [Step-by-step guide](https://intlayer.org/doc/environment/nuxt-and-vue)
+- [Everything a content file can do](https://intlayer.org/doc/concept/content)
+- [Configuration options](https://intlayer.org/doc/concept/configuration)
+- [Discord](https://discord.gg/7uxamYVeCk) for questions, [GitHub issues](https://github.com/aymericzip/intlayer/issues) for bugs
