@@ -31,3 +31,6 @@ logs
 package-lock.json
 pnpm-lock.yaml
 bun.lock
+
+# Static export, see scripts/exportStaticSite.mjs
+dist-static
