@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "intlayer build && nuxt build",
-    "build:static": "npm run build && node scripts/exportStaticSite.mjs --copy .output/public -- node .output/server/index.mjs",
+    "build:static": "NITRO_PRESET=node-server npm run build && node scripts/exportStaticSite.mjs --copy .output/public -- node .output/server/index.mjs",
     "typecheck": "nuxt typecheck",
     "dev": "nuxt dev",
     "preview": "PORT=4202 node .output/server/index.mjs",
